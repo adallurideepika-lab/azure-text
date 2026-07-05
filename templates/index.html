@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Azure Text Insights</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <div class="container">
+    <h1>Text Insights</h1>
+    <p>Language detection · PII redaction · Abstractive summarization</p>
+
+    <textarea id="inputText" rows="8" placeholder="Paste text here..."></textarea>
+    <button id="analyzeBtn">Analyze</button>
+
+    <div id="results" class="results hidden">
+      <div class="card">
+        <h3>Language</h3>
+        <p id="languageResult"></p>
+      </div>
+      <div class="card">
+        <h3>PII Redacted Text</h3>
+        <p id="piiResult"></p>
+        <ul id="piiEntities"></ul>
+      </div>
+      <div class="card">
+        <h3>Summary</h3>
+        <p id="summaryResult"></p>
+      </div>
+    </div>
+    <p id="errorMsg" class="error"></p>
+  </div>
+
+  <script>
+    const btn = document.getElementById("analyzeBtn");
+    const resultsDiv = document.getElementById("results");
+    const errorMsg = document.getElementById("errorMsg");
+
+    btn.addEventListener("click", async () => {
+      const text = document.getElementById("inputText").value.trim();
+      errorMsg.textContent = "";
+      if (!text) {
+        errorMsg.textContent = "Please enter some text.";
+        return;
+      }
+
+      btn.disabled = true;
+      btn.textContent = "Analyzing...";
+
+      try {
+        const res = await fetch("/api/analyze", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ text }),
+        });
+        const data = await res.json();
+
+        if (data.error) {
+          errorMsg.textContent = data.error;
+          resultsDiv.classList.add("hidden");
+          return;
+        }
+
+        document.getElementById("languageResult").textContent =
+          data.language.error
+            ? "Error: " + data.language.error
+            : `${data.language.language} (${data.language.iso6391_code}) — confidence ${data.language.confidence_score}`;
+
+        document.getElementById("piiResult").textContent =
+          data.pii.error ? "Error: " + data.pii.error : data.pii.redacted_text;
+
+        const piiList = document.getElementById("piiEntities");
+        piiList.innerHTML = "";
+        if (data.pii.entities) {
+          data.pii.entities.forEach((e) => {
+            const li = document.createElement("li");
+            li.textContent = `${e.category}: "${e.text}" (${e.confidence_score})`;
+            piiList.appendChild(li);
+          });
+        }
+
+        document.getElementById("summaryResult").textContent =
+          data.summary.error
+            ? "Error: " + data.summary.error
+            : (data.summary.summaries || []).join(" ");
+
+        resultsDiv.classList.remove("hidden");
+      } catch (err) {
+        errorMsg.textContent = "Request failed: " + err.message;
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Analyze";
+      }
+    });
+  </script>
+</body>
+</html>

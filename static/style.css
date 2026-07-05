@@ -1,0 +1,142 @@
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family:'Poppins',system-ui,sans-serif;
+    background:linear-gradient(135deg,#667eea,#764ba2,#6dd5ed);
+    background-size:400% 400%;
+    animation:bgMove 10s ease infinite;
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    padding:30px;
+}
+
+@keyframes bgMove{
+    0%{background-position:0% 50%;}
+    50%{background-position:100% 50%;}
+    100%{background-position:0% 50%;}
+}
+
+.container{
+    width:100%;
+    max-width:750px;
+    background:rgba(255,255,255,0.15);
+    backdrop-filter:blur(18px);
+    -webkit-backdrop-filter:blur(18px);
+    border:1px solid rgba(255,255,255,0.25);
+    border-radius:20px;
+    padding:35px;
+    box-shadow:0 15px 35px rgba(0,0,0,0.2);
+}
+
+h1{
+    text-align:center;
+    color:#fff;
+    font-size:2rem;
+    margin-bottom:8px;
+}
+
+p{
+    text-align:center;
+    color:#f1f1f1;
+    margin-bottom:25px;
+}
+
+textarea{
+    width:100%;
+    min-height:180px;
+    padding:16px;
+    border:none;
+    border-radius:14px;
+    resize:vertical;
+    font-size:15px;
+    outline:none;
+    background:rgba(255,255,255,0.9);
+    transition:.3s;
+}
+
+textarea:focus{
+    transform:scale(1.01);
+    box-shadow:0 0 12px rgba(255,255,255,0.7);
+}
+
+button{
+    width:100%;
+    margin-top:18px;
+    padding:14px;
+    border:none;
+    border-radius:12px;
+    font-size:16px;
+    font-weight:600;
+    color:#fff;
+    background:linear-gradient(90deg,#ff6a00,#ee0979);
+    cursor:pointer;
+    transition:.3s ease;
+    letter-spacing:.5px;
+}
+
+button:hover{
+    transform:translateY(-3px);
+    box-shadow:0 10px 25px rgba(238,9,121,.4);
+}
+
+button:active{
+    transform:scale(.98);
+}
+
+button:disabled{
+    background:#888;
+    cursor:not-allowed;
+    opacity:.7;
+    box-shadow:none;
+}
+
+.results{
+    margin-top:30px;
+}
+
+.hidden{
+    display:none;
+}
+
+.card{
+    background:rgba(255,255,255,.95);
+    border-radius:16px;
+    padding:20px;
+    margin-bottom:18px;
+    border-left:6px solid #6c63ff;
+    transition:.3s;
+    box-shadow:0 8px 18px rgba(0,0,0,.12);
+}
+
+.card:hover{
+    transform:translateY(-5px);
+    box-shadow:0 12px 25px rgba(0,0,0,.18);
+}
+
+.card h3{
+    color:#4a2ea7;
+    margin-bottom:10px;
+}
+
+.card p{
+    color:#444;
+    text-align:left;
+    margin:6px 0;
+    line-height:1.6;
+}
+
+.error{
+    margin-top:18px;
+    padding:12px;
+    background:#ffe5e5;
+    color:#d80027;
+    border-left:5px solid #d80027;
+    border-radius:10px;
+    font-weight:500;
+}
